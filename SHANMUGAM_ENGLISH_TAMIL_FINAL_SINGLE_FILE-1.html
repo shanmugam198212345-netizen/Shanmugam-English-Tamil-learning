@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6558d3">
+<title>SHANMUGAM – English to Tamil Learning</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--p:#6558d3;--bg:#f5f3ff;--ink:#252044}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Tamil',sans-serif}.hero{padding:24px 16px;background:linear-gradient(135deg,#6558d3,#e85ca8);color:white;text-align:center}.hero h1{font-size:22px;margin:5px}.hero p{margin:5px}.wrap{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0}.tabs button,.btn{border:0;border-radius:12px;padding:11px 14px;background:#fff;color:var(--p);font-weight:700;white-space:nowrap;box-shadow:0 2px 8px #22115518}.tabs button.active,.btn.primary{background:var(--p);color:white}.panel{background:white;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 3px 14px #22115512}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{padding:13px;border-radius:14px;background:#f0edff}.tile h3{margin:0 0 6px}.muted{color:#6c6680;font-size:14px}input,textarea{width:100%;padding:12px;border:1px solid #ddd5f5;border-radius:12px;font:inherit;margin:8px 0}button{cursor:pointer}.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.item{border-bottom:1px solid #eee;padding:12px 0}.item:last-child{border:0}.item strong{display:block;font-size:18px}.item .ta{color:#6558d3}.small{font-size:13px}.quiz-option{border:2px solid transparent;text-align:left;font:inherit;font-weight:700}.quiz-option.correct-answer{background:#d9f7df!important;border:2px solid #16803c!important;color:#075b25!important}.quiz-option.wrong-answer{background:#ffe0e0!important;border:2px solid #c62828!important;color:#8b1111!important}.quiz-feedback{padding:12px;border-radius:12px;background:#e7f7eb;color:#075b25}.quiz-feedback.wrong{background:#fff0e8;color:#8b2500}
+</style></head><body>
+<header class="hero"><div style="font-size:42px">📚🔤</div><h1>SHANMUGAM</h1><p>ENGLISH TO TAMIL LEARNING & SPEAKING</p><p class="small">கேட்டு • படித்து • பேசி • பயிற்சி செய்யுங்கள்</p></header>
+<main class="wrap"><nav class="tabs" id="tabs"><button class="active" data-page="home">முகப்பு</button><button data-page="letters">A–Z</button><button data-page="words">சொற்கள்</button><button data-page="sentences">வாக்கியங்கள்</button><button data-page="stories">கதைகள்</button><button data-page="quiz">வினாடி வினா</button><button data-page="writing">எழுத்துப் பயிற்சி</button><button data-page="qr">QR Scanner</button></nav>
+<section id="home" class="page"><div class="panel"><h2>வணக்கம்!</h2><p>ஆங்கிலச் சொற்கள், வாக்கியங்கள், கதைகளைத் தமிழ்ப் பொருளுடன் கற்றுக்கொள்ளலாம்.</p><div class="grid"><div class="tile"><h3>🔤 A–Z</h3><p class="muted">எழுத்துகள் மற்றும் ஒலிகள்</p></div><div class="tile"><h3>📖 சொற்கள்</h3><p class="muted">ஆங்கிலம் – தமிழ்</p></div><div class="tile"><h3>🗣️ பேச்சுப் பயிற்சி</h3><p class="muted">ஒலியுடன் கேளுங்கள்</p></div><div class="tile"><h3>✍️ எழுதுதல்</h3><p class="muted">தட்டச்சுப் பயிற்சி</p></div></div></div><div class="panel"><b>ஒலி உதவி</b><p class="muted">ஒலி வரவில்லை என்றால் மொபைல் அமைப்புகளில் Text-to-Speech மொழிகளைச் சரிபார்க்கவும்.</p></div></section>
+<section id="letters" class="page hidden"><div class="panel"><h2>A–Z எழுத்துகள்</h2><div id="alphabet" class="grid"></div></div></section>
+<section id="words" class="page hidden"><div class="panel"><h2>ஆங்கிலச் சொற்கள்</h2><input id="wordSearch" placeholder="சொல்லைத் தேடுங்கள்"><div id="wordList"></div></div></section>
+<section id="sentences" class="page hidden"><div class="panel"><h2>ஆங்கில வாக்கியங்கள்</h2><div id="sentenceList"></div></div></section>
+<section id="stories" class="page hidden"><div class="panel"><h2>சிறுகதைகள்</h2><div id="storyList"></div></div></section>
+<section id="quiz" class="page hidden"><div class="panel"><h2>சொல் வினாடி வினா</h2><p id="quizQuestion">தயார் தானா?</p><div id="quizChoices" class="grid"></div><p id="quizResult" aria-live="polite"></p><div id="quizReview" class="item hidden" aria-live="polite"></div><button class="btn primary" onclick="nextQuiz()">அடுத்த கேள்வி ➜</button></div></section>
+<section id="writing" class="page hidden"><div class="panel"><h2>எழுத்துப் பயிற்சி</h2><p>இந்த ஆங்கிலச் சொல்லைத் தட்டச்சு செய்யுங்கள்:</p><h3 id="writePrompt">apple</h3><input id="writeAnswer" placeholder="ஆங்கிலத்தில் எழுதுங்கள்"><button class="btn primary" onclick="checkWriting()">சரிபார்க்க</button><p id="writeResult"></p></div></section>
+<section id="qr" class="page hidden"><div class="panel"><h2>பாடப்புத்தக QR Scanner</h2><p class="muted">கேமரா வசதி உள்ள Chrome-ல் QR குறியீட்டை ஸ்கேன் செய்யலாம். ஆதரவு இல்லையெனில் QR-ல் உள்ள இணைய முகவரியை கீழே உள்ள பெட்டியில் ஒட்டவும்.</p><button class="btn primary" onclick="startQR()">கேமராவைத் திற</button><video id="video" playsinline style="width:100%;margin-top:10px;border-radius:12px"></video><input id="qrUrl" placeholder="QR இணைய முகவரியை இங்கே இடுங்கள்"><button class="btn" onclick="openQR()">திறக்க</button><p id="qrStatus" class="muted"></p></div></section>
+<footer class="muted" style="text-align:center;padding:20px">SHANMUGAM Learning App</footer></main>
+<script>
+window.APP_DATA = {
+  "alphabet": [
+    {
+      "en": "A",
+      "ta": "A"
+    },
+    {
+      "en": "B",
+      "ta": "B"
+    },
+    {
+      "en": "C",
+      "ta": "C"
+    },
+    {
+      "en": "D",
+      "ta": "D"
+    },
+    {
+      "en": "E",
+      "ta": "E"
+    },
+    {
+      "en": "F",
+      "ta": "F"
+    },
+    {
+      "en": "G",
+      "ta": "G"
+    },
+    {
+      "en": "H",
+      "ta": "H"
+    },
+    {
+      "en": "I",
+      "ta": "I"
+    },
+    {
+      "en": "J",
+      "ta": "J"
+    },
+    {
+      "en": "K",
+      "ta": "K"
+    },
+    {
+      "en": "L",
+      "ta": "L"
+    },
+    {
+      "en": "M",
+      "ta": "M"
+    },
+    {
+      "en": "N",
+      "ta": "N"
+    },
+    {
+      "en": "O",
+      "ta": "O"
+    },
+    {
+      "en": "P",
+      "ta": "P"
+    },
+    {
+      "en": "Q",
+      "ta": "Q"
+    },
+    {
+      "en": "R",
+      "ta": "R"
+    },
+    {
+      "en": "S",
+      "ta": "S"
+    },
+    {
+      "en": "T",
+      "ta": "T"
+    },
+    {
+      "en": "U",
+      "ta": "U"
+    },
+    {
+      "en": "V",
+      "ta": "V"
+    },
+    {
+      "en": "W",
+      "ta": "W"
+    },
+    {
+      "en": "X",
+      "ta": "X"
+    },
+    {
+      "en": "Y",
+      "ta": "Y"
+    },
+    {
+      "en": "Z",
+      "ta": "Z"
+    }
+  ],
+  "words": [
+    {
+      "en": "apple",
+      "ta": "ஆப்பிள்"
+    },
+    {
+      "en": "book",
+      "ta": "புத்தகம்"
+    },
+    {
+      "en": "school",
+      "ta": "பள்ளி"
+    },
+    {
+      "en": "teacher",
+      "ta": "ஆசிரியர்"
+    },
+    {
+      "en": "student",
+      "ta": "மாணவர்"
+    },
+    {
+      "en": "pencil",
+      "ta": "பென்சில்"
+    },
+    {
+      "en": "pen",
+      "ta": "பேனா"
+    },
+    {
+      "en": "eraser",
+      "ta": "அழிப்பான்"
+    },
+    {
+      "en": "bag",
+      "ta": "பை"
+    },
+    {
+      "en": "classroom",
+      "ta": "வகுப்பறை"
+    },
+    {
+      "en": "house",
+      "ta": "வீடு"
+    },
+    {
+      "en": "home",
+      "ta": "இல்லம்"
+    },
+    {
+      "en": "family",
+      "ta": "குடும்பம்"
+    },
+    {
+      "en": "father",
+      "ta": "தந்தை"
+    },
+    {
+      "en": "mother",
+      "ta": "தாய்"
+    },
+    {
+      "en": "brother",
+      "ta": "சகோதரன்"
+    },
+    {
+      "en": "sister",
+      "ta": "சகோதரி"
+    },
+    {
+      "en": "friend",
+      "ta": "நண்பர்"
+    },
+    {
+      "en": "child",
+      "ta": "குழந்தை"
+    },
+    {
+      "en": "people",
+      "ta": "மக்கள்"
+    },
+    {
+      "en": "water",
+      "ta": "தண்ணீர்"
+    },
+    {
+      "en": "food",
+      "ta": "உணவு"
+    },
+    {
+      "en": "rice",
+      "ta": "அரிசி"
+    },
+    {
+      "en": "milk",
+      "ta": "பால்"
+    },
+    {
+      "en": "bread",
+      "ta": "ரொட்டி"
+    },
+    {
+      "en": "fruit",
+      "ta": "பழம்"
+    },
+    {
+      "en": "vegetable",
+      "ta": "காய்கறி"
+    },
+    {
+      "en": "flower",
+      "ta": "மலர்"
+    },
+    {
+      "en": "tree",
+      "ta": "மரம்"
+    },
+    {
+      "en": "leaf",
+      "ta": "இலை"
+    },
+    {
+      "en": "sun",
+      "ta": "சூரியன்"
+    },
+    {
+      "en": "moon",
+      "ta": "நிலா"
+    },
+    {
+      "en": "star",
+      "ta": "நட்சத்திரம்"
+    },
+    {
+      "en": "sky",
+      "ta": "வானம்"
+    },
+    {
+      "en": "cloud",
+      "ta": "மேகம்"
+    },
+    {
+      "en": "rain",
+      "ta": "மழை"
+    },
+    {
+      "en": "wind",
+      "ta": "காற்று"
+    },
+    {
+      "en": "river",
+      "ta": "ஆறு"
+    },
+    {
+      "en": "sea",
+      "ta": "கடல்"
+    },
+    {
+      "en": "mountain",
+      "ta": "மலை"
+    },
+    {
+      "en": "road",
+      "ta": "சாலை"
+    },
+    {
+      "en": "bus",
+      "ta": "பேருந்து"
+    },
+    {
+      "en": "train",
+      "ta": "ரயில்"
+    },
+    {
+      "en": "car",
+      "ta": "கார்"
+    },
+    {
+      "en": "bicycle",
+      "ta": "மிதிவண்டி"
+    },
+    {
+      "en": "bird",
+      "ta": "பறவை"
+    },
+    {
+      "en": "dog",
+      "ta": "நாய்"
+    },
+    {
+      "en": "cat",
+      "ta": "பூனை"
+    },
+    {
+      "en": "cow",
+      "ta": "பசு"
+    },
+    {
+      "en": "horse",
+      "ta": "குதிரை"
+    },
+    {
+      "en": "fish",
+      "ta": "மீன்"
+    },
+    {
+      "en": "hand",
+      "ta": "கை"
+    },
+    {
+      "en": "leg",
+      "ta": "கால்"
+    },
+    {
+      "en": "head",
+      "ta": "தலை"
+    },
+    {
+      "en": "eye",
+      "ta": "கண்"
+    },
+    {
+      "en": "ear",
+      "ta": "காது"
+    },
+    {
+      "en": "nose",
+      "ta": "மூக்கு"
+    },
+    {
+      "en": "mouth",
+      "ta": "வாய்"
+    },
+    {
+      "en": "heart",
+      "ta": "இதயம்"
+    },
+    {
+      "en": "health",
+      "ta": "உடல்நலம்"
+    },
+    {
+      "en": "time",
+      "ta": "நேரம்"
+    },
+    {
+      "en": "day",
+      "ta": "நாள்"
+    },
+    {
+      "en": "night",
+      "ta": "இரவு"
+    },
+    {
+      "en": "morning",
+      "ta": "காலை"
+    },
+    {
+      "en": "evening",
+      "ta": "மாலை"
+    },
+    {
+      "en": "today",
+      "ta": "இன்று"
+    },
+    {
+      "en": "tomorrow",
+      "ta": "நாளை"
+    },
+    {
+      "en": "yesterday",
+      "ta": "நேற்று"
+    },
+    {
+      "en": "good",
+      "ta": "நல்ல"
+    },
+    {
+      "en": "bad",
+      "ta": "கெட்ட"
+    },
+    {
+      "en": "happy",
+      "ta": "மகிழ்ச்சியான"
+    },
+    {
+      "en": "sad",
+      "ta": "சோகமான"
+    },
+    {
+      "en": "big",
+      "ta": "பெரிய"
+    },
+    {
+      "en": "small",
+      "ta": "சிறிய"
+    },
+    {
+      "en": "long",
+      "ta": "நீளமான"
+    },
+    {
+      "en": "short",
+      "ta": "குறுகிய"
+    },
+    {
+      "en": "new",
+      "ta": "புதிய"
+    },
+    {
+      "en": "old",
+      "ta": "பழைய"
+    },
+    {
+      "en": "hot",
+      "ta": "சூடான"
+    },
+    {
+      "en": "cold",
+      "ta": "குளிர்ந்த"
+    },
+    {
+      "en": "clean",
+      "ta": "சுத்தமான"
+    },
+    {
+      "en": "beautiful",
+      "ta": "அழகான"
+    },
+    {
+      "en": "kind",
+      "ta": "அன்பான"
+    },
+    {
+      "en": "brave",
+      "ta": "துணிச்சலான"
+    },
+    {
+      "en": "honest",
+      "ta": "நேர்மையான"
+    },
+    {
+      "en": "help",
+      "ta": "உதவி"
+    },
+    {
+      "en": "love",
+      "ta": "அன்பு"
+    },
+    {
+      "en": "respect",
+      "ta": "மரியாதை"
+    },
+    {
+      "en": "work",
+      "ta": "வேலை"
+    },
+    {
+      "en": "play",
+      "ta": "விளையாடு"
+    },
+    {
+      "en": "read",
+      "ta": "படி"
+    },
+    {
+      "en": "write",
+      "ta": "எழுது"
+    },
+    {
+      "en": "speak",
+      "ta": "பேசு"
+    },
+    {
+      "en": "listen",
+      "ta": "கேள்"
+    },
+    {
+      "en": "learn",
+      "ta": "கற்றுக்கொள்"
+    },
+    {
+      "en": "teach",
+      "ta": "கற்பி"
+    },
+    {
+      "en": "think",
+      "ta": "சிந்தி"
+    },
+    {
+      "en": "know",
+      "ta": "தெரியும்"
+    },
+    {
+      "en": "understand",
+      "ta": "புரிந்துகொள்"
+    },
+    {
+      "en": "remember",
+      "ta": "நினைவில் கொள்"
+    },
+    {
+      "en": "forget",
+      "ta": "மறந்துவிடு"
+    },
+    {
+      "en": "come",
+      "ta": "வா"
+    },
+    {
+      "en": "go",
+      "ta": "போ"
+    },
+    {
+      "en": "eat",
+      "ta": "சாப்பிடு"
+    },
+    {
+      "en": "drink",
+      "ta": "குடி"
+    },
+    {
+      "en": "sleep",
+      "ta": "தூங்கு"
+    },
+    {
+      "en": "wake",
+      "ta": "எழுந்திரு"
+    },
+    {
+      "en": "walk",
+      "ta": "நட"
+    },
+    {
+      "en": "run",
+      "ta": "ஓடு"
+    },
+    {
+      "en": "sit",
+      "ta": "உட்கார்"
+    },
+    {
+      "en": "stand",
+      "ta": "நில்"
+    },
+    {
+      "en": "open",
+      "ta": "திற"
+    },
+    {
+      "en": "close",
+      "ta": "மூடு"
+    },
+    {
+      "en": "start",
+      "ta": "தொடங்கு"
+    },
+    {
+      "en": "finish",
+      "ta": "முடி"
+    },
+    {
+      "en": "make",
+      "ta": "உருவாக்கு"
+    },
+    {
+      "en": "give",
+      "ta": "கொடு"
+    },
+    {
+      "en": "take",
+      "ta": "எடு"
+    },
+    {
+      "en": "bring",
+      "ta": "கொண்டுவா"
+    },
+    {
+      "en": "buy",
+      "ta": "வாங்கு"
+    },
+    {
+      "en": "sell",
+      "ta": "விற்"
+    },
+    {
+      "en": "ask",
+      "ta": "கேள்"
+    },
+    {
+      "en": "answer",
+      "ta": "பதில்"
+    },
+    {
+      "en": "question",
+      "ta": "கேள்வி"
+    },
+    {
+      "en": "story",
+      "ta": "கதை"
+    },
+    {
+      "en": "song",
+      "ta": "பாடல்"
+    },
+    {
+      "en": "game",
+      "ta": "விளையாட்டு"
+    },
+    {
+      "en": "music",
+      "ta": "இசை"
+    },
+    {
+      "en": "colour",
+      "ta": "நிறம்"
+    },
+    {
+      "en": "red",
+      "ta": "சிவப்பு"
+    },
+    {
+      "en": "blue",
+      "ta": "நீலம்"
+    },
+    {
+      "en": "green",
+      "ta": "பச்சை"
+    },
+    {
+      "en": "yellow",
+      "ta": "மஞ்சள்"
+    },
+    {
+      "en": "white",
+      "ta": "வெள்ளை"
+    },
+    {
+      "en": "black",
+      "ta": "கருப்பு"
+    },
+    {
+      "en": "one",
+      "ta": "ஒன்று"
+    },
+    {
+      "en": "two",
+      "ta": "இரண்டு"
+    },
+    {
+      "en": "three",
+      "ta": "மூன்று"
+    },
+    {
+      "en": "four",
+      "ta": "நான்கு"
+    },
+    {
+      "en": "five",
+      "ta": "ஐந்து"
+    },
+    {
+      "en": "first",
+      "ta": "முதல்"
+    },
+    {
+      "en": "last",
+      "ta": "கடைசி"
+    },
+    {
+      "en": "early",
+      "ta": "முன்கூட்டியே"
+    },
+    {
+      "en": "late",
+      "ta": "தாமதமாக"
+    },
+    {
+      "en": "fast",
+      "ta": "வேகமாக"
+    },
+    {
+      "en": "slow",
+      "ta": "மெதுவாக"
+    },
+    {
+      "en": "easy",
+      "ta": "எளிதான"
+    },
+    {
+      "en": "difficult",
+      "ta": "கடினமான"
+    },
+    {
+      "en": "important",
+      "ta": "முக்கியமான"
+    },
+    {
+      "en": "possible",
+      "ta": "சாத்தியமான"
+    },
+    {
+      "en": "try",
+      "ta": "முயற்சி செய்"
+    },
+    {
+      "en": "success",
+      "ta": "வெற்றி"
+    },
+    {
+      "en": "dream",
+      "ta": "கனவு"
+    },
+    {
+      "en": "goal",
+      "ta": "இலக்கு"
+    },
+    {
+      "en": "future",
+      "ta": "எதிர்காலம்"
+    },
+    {
+      "en": "knowledge",
+      "ta": "அறிவு"
+    },
+    {
+      "en": "education",
+      "ta": "கல்வி"
+    },
+    {
+      "en": "science",
+      "ta": "அறிவியல்"
+    },
+    {
+      "en": "maths",
+      "ta": "கணிதம்"
+    },
+    {
+      "en": "English",
+      "ta": "ஆங்கிலம்"
+    },
+    {
+      "en": "Tamil",
+      "ta": "தமிழ்"
+    },
+    {
+      "en": "language",
+      "ta": "மொழி"
+    },
+    {
+      "en": "computer",
+      "ta": "கணினி"
+    },
+    {
+      "en": "phone",
+      "ta": "தொலைபேசி"
+    },
+    {
+      "en": "internet",
+      "ta": "இணையம்"
+    },
+    {
+      "en": "picture",
+      "ta": "படம்"
+    },
+    {
+      "en": "map",
+      "ta": "வரைபடம்"
+    },
+    {
+      "en": "clock",
+      "ta": "கடிகாரம்"
+    },
+    {
+      "en": "money",
+      "ta": "பணம்"
+    },
+    {
+      "en": "market",
+      "ta": "சந்தை"
+    },
+    {
+      "en": "shop",
+      "ta": "கடை"
+    },
+    {
+      "en": "doctor",
+      "ta": "மருத்துவர்"
+    },
+    {
+      "en": "nurse",
+      "ta": "செவிலியர்"
+    },
+    {
+      "en": "farmer",
+      "ta": "விவசாயி"
+    },
+    {
+      "en": "worker",
+      "ta": "தொழிலாளர்"
+    },
+    {
+      "en": "driver",
+      "ta": "ஓட்டுநர்"
+    },
+    {
+      "en": "police",
+      "ta": "காவல்துறை"
+    },
+    {
+      "en": "country",
+      "ta": "நாடு"
+    },
+    {
+      "en": "village",
+      "ta": "கிராமம்"
+    },
+    {
+      "en": "city",
+      "ta": "நகரம்"
+    },
+    {
+      "en": "garden",
+      "ta": "தோட்டம்"
+    },
+    {
+      "en": "earth",
+      "ta": "பூமி"
+    },
+    {
+      "en": "animal",
+      "ta": "விலங்கு"
+    },
+    {
+      "en": "nature",
+      "ta": "இயற்கை"
+    },
+    {
+      "en": "energy",
+      "ta": "ஆற்றல்"
+    },
+    {
+      "en": "light",
+      "ta": "ஒளி"
+    },
+    {
+      "en": "dark",
+      "ta": "இருள்"
+    },
+    {
+      "en": "fire",
+      "ta": "நெருப்பு"
+    },
+    {
+      "en": "air",
+      "ta": "காற்று"
+    },
+    {
+      "en": "stone",
+      "ta": "கல்"
+    },
+    {
+      "en": "sand",
+      "ta": "மணல்"
+    },
+    {
+      "en": "soil",
+      "ta": "மண்"
+    },
+    {
+      "en": "rainbow",
+      "ta": "வானவில்"
+    },
+    {
+      "en": "season",
+      "ta": "பருவம்"
+    },
+    {
+      "en": "summer",
+      "ta": "கோடை"
+    },
+    {
+      "en": "winter",
+      "ta": "குளிர்காலம்"
+    },
+    {
+      "en": "spring",
+      "ta": "வசந்தகாலம்"
+    },
+    {
+      "en": "autumn",
+      "ta": "இலையுதிர்காலம்"
+    },
+    {
+      "en": "Monday",
+      "ta": "திங்கள்"
+    },
+    {
+      "en": "Tuesday",
+      "ta": "செவ்வாய்"
+    },
+    {
+      "en": "Wednesday",
+      "ta": "புதன்"
+    },
+    {
+      "en": "Thursday",
+      "ta": "வியாழன்"
+    },
+    {
+      "en": "Friday",
+      "ta": "வெள்ளி"
+    },
+    {
+      "en": "Saturday",
+      "ta": "சனி"
+    },
+    {
+      "en": "Sunday",
+      "ta": "ஞாயிறு"
+    },
+    {
+      "en": "January",
+      "ta": "ஜனவரி"
+    },
+    {
+      "en": "February",
+      "ta": "பிப்ரவரி"
+    },
+    {
+      "en": "March",
+      "ta": "மார்ச்"
+    },
+    {
+      "en": "April",
+      "ta": "ஏப்ரல்"
+    },
+    {
+      "en": "May",
+      "ta": "மே"
+    },
+    {
+      "en": "June",
+      "ta": "ஜூன்"
+    },
+    {
+      "en": "July",
+      "ta": "ஜூலை"
+    },
+    {
+      "en": "August",
+      "ta": "ஆகஸ்ட்"
+    },
+    {
+      "en": "September",
+      "ta": "செப்டம்பர்"
+    },
+    {
+      "en": "October",
+      "ta": "அக்டோபர்"
+    },
+    {
+      "en": "November",
+      "ta": "நவம்பர்"
+    },
+    {
+      "en": "December",
+      "ta": "டிசம்பர்"
+    },
+    {
+      "en": "able",
+      "ta": "திறன் உள்ள"
+    },
+    {
+      "en": "about",
+      "ta": "பற்றி"
+    },
+    {
+      "en": "above",
+      "ta": "மேலே"
+    },
+    {
+      "en": "across",
+      "ta": "குறுக்கே"
+    },
+    {
+      "en": "act",
+      "ta": "செயல்படு"
+    },
+    {
+      "en": "add",
+      "ta": "கூட்டு"
+    },
+    {
+      "en": "afraid",
+      "ta": "பயந்த"
+    },
+    {
+      "en": "after",
+      "ta": "பிறகு"
+    },
+    {
+      "en": "again",
+      "ta": "மீண்டும்"
+    },
+    {
+      "en": "against",
+      "ta": "எதிராக"
+    },
+    {
+      "en": "age",
+      "ta": "வயது"
+    },
+    {
+      "en": "agree",
+      "ta": "ஒப்புக்கொள்"
+    },
+    {
+      "en": "almost",
+      "ta": "கிட்டத்தட்ட"
+    },
+    {
+      "en": "alone",
+      "ta": "தனியாக"
+    },
+    {
+      "en": "always",
+      "ta": "எப்போதும்"
+    },
+    {
+      "en": "among",
+      "ta": "இடையே"
+    },
+    {
+      "en": "angry",
+      "ta": "கோபமான"
+    },
+    {
+      "en": "another",
+      "ta": "மற்றொன்று"
+    },
+    {
+      "en": "any",
+      "ta": "ஏதேனும்"
+    },
+    {
+      "en": "appear",
+      "ta": "தோன்று"
+    },
+    {
+      "en": "around",
+      "ta": "சுற்றிலும்"
+    },
+    {
+      "en": "arrive",
+      "ta": "வந்து சேர்"
+    },
+    {
+      "en": "art",
+      "ta": "கலை"
+    },
+    {
+      "en": "attack",
+      "ta": "தாக்கு"
+    },
+    {
+      "en": "avoid",
+      "ta": "தவிர்"
+    },
+    {
+      "en": "awake",
+      "ta": "விழித்திரு"
+    },
+    {
+      "en": "baby",
+      "ta": "குழந்தை"
+    },
+    {
+      "en": "back",
+      "ta": "பின்புறம்"
+    },
+    {
+      "en": "beautifully",
+      "ta": "அழகாக"
+    },
+    {
+      "en": "because",
+      "ta": "ஏனெனில்"
+    },
+    {
+      "en": "become",
+      "ta": "ஆகு"
+    },
+    {
+      "en": "begin",
+      "ta": "தொடங்கு"
+    },
+    {
+      "en": "believe",
+      "ta": "நம்பு"
+    },
+    {
+      "en": "belong",
+      "ta": "சேர்ந்திரு"
+    },
+    {
+      "en": "below",
+      "ta": "கீழே"
+    },
+    {
+      "en": "between",
+      "ta": "இடையில்"
+    },
+    {
+      "en": "better",
+      "ta": "சிறந்த"
+    },
+    {
+      "en": "blackboard",
+      "ta": "கரும்பலகை"
+    },
+    {
+      "en": "blanket",
+      "ta": "போர்வை"
+    },
+    {
+      "en": "blood",
+      "ta": "இரத்தம்"
+    },
+    {
+      "en": "blow",
+      "ta": "ஊது"
+    },
+    {
+      "en": "body",
+      "ta": "உடல்"
+    },
+    {
+      "en": "bookshop",
+      "ta": "புத்தகக் கடை"
+    },
+    {
+      "en": "borrow",
+      "ta": "கடன் வாங்கு"
+    },
+    {
+      "en": "bottom",
+      "ta": "அடிப்பகுதி"
+    },
+    {
+      "en": "break",
+      "ta": "உடை"
+    },
+    {
+      "en": "bright",
+      "ta": "பிரகாசமான"
+    },
+    {
+      "en": "build",
+      "ta": "கட்டு"
+    },
+    {
+      "en": "busy",
+      "ta": "வேலையாக"
+    },
+    {
+      "en": "call",
+      "ta": "அழை"
+    },
+    {
+      "en": "care",
+      "ta": "அக்கறை"
+    },
+    {
+      "en": "careful",
+      "ta": "கவனமான"
+    },
+    {
+      "en": "carry",
+      "ta": "சுமந்து செல்"
+    },
+    {
+      "en": "catch",
+      "ta": "பிடி"
+    },
+    {
+      "en": "change",
+      "ta": "மாற்று"
+    },
+    {
+      "en": "cheap",
+      "ta": "மலிவான"
+    },
+    {
+      "en": "choose",
+      "ta": "தேர்ந்தெடு"
+    },
+    {
+      "en": "circle",
+      "ta": "வட்டம்"
+    },
+    {
+      "en": "clear",
+      "ta": "தெளிவான"
+    },
+    {
+      "en": "climb",
+      "ta": "ஏறு"
+    },
+    {
+      "en": "collect",
+      "ta": "சேகரி"
+    },
+    {
+      "en": "complete",
+      "ta": "முழுமையான"
+    },
+    {
+      "en": "cook",
+      "ta": "சமை"
+    },
+    {
+      "en": "correct",
+      "ta": "சரியான"
+    },
+    {
+      "en": "count",
+      "ta": "எண்ணு"
+    },
+    {
+      "en": "create",
+      "ta": "உருவாக்கு"
+    },
+    {
+      "en": "cry",
+      "ta": "அழு"
+    },
+    {
+      "en": "dance",
+      "ta": "நடனம் ஆடு"
+    },
+    {
+      "en": "decide",
+      "ta": "முடிவு செய்"
+    },
+    {
+      "en": "deep",
+      "ta": "ஆழமான"
+    },
+    {
+      "en": "different",
+      "ta": "வேறுபட்ட"
+    },
+    {
+      "en": "dirty",
+      "ta": "அழுக்கான"
+    },
+    {
+      "en": "draw",
+      "ta": "வரை"
+    },
+    {
+      "en": "dreamer",
+      "ta": "கனவு காண்பவர்"
+    },
+    {
+      "en": "dry",
+      "ta": "உலர்ந்த"
+    },
+    {
+      "en": "during",
+      "ta": "போது"
+    },
+    {
+      "en": "each",
+      "ta": "ஒவ்வொரு"
+    },
+    {
+      "en": "earthquake",
+      "ta": "நிலநடுக்கம்"
+    },
+    {
+      "en": "enjoy",
+      "ta": "மகிழ்ந்து அனுபவி"
+    },
+    {
+      "en": "enough",
+      "ta": "போதுமான"
+    },
+    {
+      "en": "enter",
+      "ta": "உள்ளே செல்"
+    },
+    {
+      "en": "example",
+      "ta": "எடுத்துக்காட்டு"
+    },
+    {
+      "en": "excited",
+      "ta": "உற்சாகமான"
+    },
+    {
+      "en": "exercise",
+      "ta": "உடற்பயிற்சி"
+    },
+    {
+      "en": "explain",
+      "ta": "விளக்கு"
+    },
+    {
+      "en": "famous",
+      "ta": "புகழ்பெற்ற"
+    },
+    {
+      "en": "far",
+      "ta": "தொலைவில்"
+    },
+    {
+      "en": "feel",
+      "ta": "உணர்"
+    },
+    {
+      "en": "few",
+      "ta": "சில"
+    },
+    {
+      "en": "fill",
+      "ta": "நிரப்பு"
+    },
+    {
+      "en": "find",
+      "ta": "கண்டுபிடி"
+    },
+    {
+      "en": "follow",
+      "ta": "பின்பற்று"
+    },
+    {
+      "en": "free",
+      "ta": "இலவசமான"
+    },
+    {
+      "en": "fresh",
+      "ta": "புதிய"
+    },
+    {
+      "en": "friendly",
+      "ta": "நட்பான"
+    },
+    {
+      "en": "full",
+      "ta": "நிறைந்த"
+    },
+    {
+      "en": "funny",
+      "ta": "நகைச்சுவையான"
+    },
+    {
+      "en": "gentle",
+      "ta": "மென்மையான"
+    },
+    {
+      "en": "get",
+      "ta": "பெறு"
+    },
+    {
+      "en": "gift",
+      "ta": "பரிசு"
+    },
+    {
+      "en": "glad",
+      "ta": "மகிழ்ச்சி"
+    },
+    {
+      "en": "glass",
+      "ta": "கண்ணாடி"
+    },
+    {
+      "en": "goat",
+      "ta": "ஆடு"
+    },
+    {
+      "en": "gold",
+      "ta": "தங்கம்"
+    },
+    {
+      "en": "great",
+      "ta": "மிகச் சிறந்த"
+    },
+    {
+      "en": "ground",
+      "ta": "தரை"
+    },
+    {
+      "en": "grow",
+      "ta": "வளர்"
+    },
+    {
+      "en": "guess",
+      "ta": "ஊகி"
+    },
+    {
+      "en": "habit",
+      "ta": "பழக்கம்"
+    },
+    {
+      "en": "half",
+      "ta": "பாதி"
+    },
+    {
+      "en": "hard",
+      "ta": "கடினமான"
+    },
+    {
+      "en": "healthy",
+      "ta": "ஆரோக்கியமான"
+    },
+    {
+      "en": "hear",
+      "ta": "கேள்"
+    },
+    {
+      "en": "heavy",
+      "ta": "கனமான"
+    },
+    {
+      "en": "hello",
+      "ta": "வணக்கம்"
+    },
+    {
+      "en": "hide",
+      "ta": "மறை"
+    },
+    {
+      "en": "high",
+      "ta": "உயரமான"
+    },
+    {
+      "en": "hope",
+      "ta": "நம்பிக்கை"
+    },
+    {
+      "en": "hungry",
+      "ta": "பசியான"
+    },
+    {
+      "en": "idea",
+      "ta": "யோசனை"
+    },
+    {
+      "en": "ill",
+      "ta": "உடல்நலமற்ற"
+    },
+    {
+      "en": "inside",
+      "ta": "உள்ளே"
+    },
+    {
+      "en": "invite",
+      "ta": "அழை"
+    },
+    {
+      "en": "join",
+      "ta": "சேர்"
+    },
+    {
+      "en": "jump",
+      "ta": "குதி"
+    },
+    {
+      "en": "keep",
+      "ta": "வைத்திரு"
+    },
+    {
+      "en": "kindness",
+      "ta": "இரக்கம்"
+    },
+    {
+      "en": "laugh",
+      "ta": "சிரி"
+    },
+    {
+      "en": "left",
+      "ta": "இடது"
+    },
+    {
+      "en": "lesson",
+      "ta": "பாடம்"
+    },
+    {
+      "en": "library",
+      "ta": "நூலகம்"
+    },
+    {
+      "en": "life",
+      "ta": "வாழ்க்கை"
+    },
+    {
+      "en": "little",
+      "ta": "சிறிதளவு"
+    },
+    {
+      "en": "loud",
+      "ta": "உரத்த"
+    },
+    {
+      "en": "luck",
+      "ta": "அதிர்ஷ்டம்"
+    },
+    {
+      "en": "main",
+      "ta": "முக்கிய"
+    },
+    {
+      "en": "many",
+      "ta": "பல"
+    },
+    {
+      "en": "meet",
+      "ta": "சந்தி"
+    },
+    {
+      "en": "minute",
+      "ta": "நிமிடம்"
+    },
+    {
+      "en": "modern",
+      "ta": "நவீன"
+    },
+    {
+      "en": "move",
+      "ta": "நகர்த்து"
+    },
+    {
+      "en": "near",
+      "ta": "அருகில்"
+    },
+    {
+      "en": "need",
+      "ta": "தேவை"
+    },
+    {
+      "en": "never",
+      "ta": "ஒருபோதும் இல்லை"
+    },
+    {
+      "en": "nice",
+      "ta": "நல்ல"
+    },
+    {
+      "en": "noise",
+      "ta": "சத்தம்"
+    },
+    {
+      "en": "number",
+      "ta": "எண்"
+    },
+    {
+      "en": "often",
+      "ta": "அடிக்கடி"
+    },
+    {
+      "en": "only",
+      "ta": "மட்டும்"
+    },
+    {
+      "en": "outside",
+      "ta": "வெளியே"
+    },
+    {
+      "en": "pair",
+      "ta": "ஜோடி"
+    },
+    {
+      "en": "paper",
+      "ta": "காகிதம்"
+    },
+    {
+      "en": "parent",
+      "ta": "பெற்றோர்"
+    },
+    {
+      "en": "peace",
+      "ta": "அமைதி"
+    },
+    {
+      "en": "plant",
+      "ta": "செடி"
+    },
+    {
+      "en": "please",
+      "ta": "தயவுசெய்து"
+    },
+    {
+      "en": "poor",
+      "ta": "ஏழையான"
+    },
+    {
+      "en": "power",
+      "ta": "சக்தி"
+    },
+    {
+      "en": "practice",
+      "ta": "பயிற்சி"
+    },
+    {
+      "en": "prepare",
+      "ta": "தயார் செய்"
+    },
+    {
+      "en": "pretty",
+      "ta": "அழகான"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I am a student.",
+      "ta": "நான் ஒரு மாணவன் / மாணவி."
+    },
+    {
+      "en": "My name is Ravi.",
+      "ta": "என் பெயர் ரவி."
+    },
+    {
+      "en": "I live in a village.",
+      "ta": "நான் ஒரு கிராமத்தில் வசிக்கிறேன்."
+    },
+    {
+      "en": "This is my book.",
+      "ta": "இது என்னுடைய புத்தகம்."
+    },
+    {
+      "en": "That is my school.",
+      "ta": "அது என்னுடைய பள்ளி."
+    },
+    {
+      "en": "I love my family.",
+      "ta": "நான் என் குடும்பத்தை நேசிக்கிறேன்."
+    },
+    {
+      "en": "My father works hard.",
+      "ta": "என் தந்தை கடினமாக உழைக்கிறார்."
+    },
+    {
+      "en": "My mother is kind.",
+      "ta": "என் தாய் அன்பானவர்."
+    },
+    {
+      "en": "I wake up early.",
+      "ta": "நான் அதிகாலையில் எழுகிறேன்."
+    },
+    {
+      "en": "I brush my teeth.",
+      "ta": "நான் பல் துலக்குகிறேன்."
+    },
+    {
+      "en": "I take a bath.",
+      "ta": "நான் குளிக்கிறேன்."
+    },
+    {
+      "en": "I eat my breakfast.",
+      "ta": "நான் காலை உணவு சாப்பிடுகிறேன்."
+    },
+    {
+      "en": "I go to school.",
+      "ta": "நான் பள்ளிக்குச் செல்கிறேன்."
+    },
+    {
+      "en": "I listen to my teacher.",
+      "ta": "நான் ஆசிரியர் சொல்வதைக் கேட்கிறேன்."
+    },
+    {
+      "en": "I read English every day.",
+      "ta": "நான் தினமும் ஆங்கிலம் படிக்கிறேன்."
+    },
+    {
+      "en": "I write in my notebook.",
+      "ta": "நான் என் குறிப்பேட்டில் எழுதுகிறேன்."
+    },
+    {
+      "en": "Please speak slowly.",
+      "ta": "தயவுசெய்து மெதுவாகப் பேசுங்கள்."
+    },
+    {
+      "en": "Please repeat the word.",
+      "ta": "தயவுசெய்து அந்தச் சொல்லை மீண்டும் சொல்லுங்கள்."
+    },
+    {
+      "en": "I can understand you.",
+      "ta": "என்னால் உங்களைப் புரிந்துகொள்ள முடியும்."
+    },
+    {
+      "en": "I am learning English.",
+      "ta": "நான் ஆங்கிலம் கற்றுக்கொண்டிருக்கிறேன்."
+    },
+    {
+      "en": "Practice makes us better.",
+      "ta": "பயிற்சி நம்மை மேம்படுத்துகிறது."
+    },
+    {
+      "en": "Never give up.",
+      "ta": "ஒருபோதும் முயற்சியைக் கைவிடாதே."
+    },
+    {
+      "en": "Believe in yourself.",
+      "ta": "உன்மீது நம்பிக்கை வை."
+    },
+    {
+      "en": "We should help others.",
+      "ta": "நாம் மற்றவர்களுக்கு உதவ வேண்டும்."
+    },
+    {
+      "en": "Honesty is the best policy.",
+      "ta": "நேர்மையே சிறந்த கொள்கை."
+    },
+    {
+      "en": "Time is very precious.",
+      "ta": "நேரம் மிகவும் மதிப்புமிக்கது."
+    },
+    {
+      "en": "The sun rises in the east.",
+      "ta": "சூரியன் கிழக்கில் உதிக்கிறது."
+    },
+    {
+      "en": "Birds fly in the sky.",
+      "ta": "பறவைகள் வானத்தில் பறக்கின்றன."
+    },
+    {
+      "en": "The flowers are beautiful.",
+      "ta": "மலர்கள் அழகாக இருக்கின்றன."
+    },
+    {
+      "en": "Water is essential for life.",
+      "ta": "வாழ்க்கைக்கு தண்ணீர் அவசியம்."
+    },
+    {
+      "en": "Keep your classroom clean.",
+      "ta": "உங்கள் வகுப்பறையைச் சுத்தமாக வைத்திருங்கள்."
+    },
+    {
+      "en": "Do your homework on time.",
+      "ta": "உங்கள் வீட்டுப்பாடத்தைச் சரியான நேரத்தில் செய்யுங்கள்."
+    },
+    {
+      "en": "May I come in?",
+      "ta": "நான் உள்ளே வரலாமா?"
+    },
+    {
+      "en": "May I drink some water?",
+      "ta": "நான் கொஞ்சம் தண்ணீர் குடிக்கலாமா?"
+    },
+    {
+      "en": "What is your name?",
+      "ta": "உங்கள் பெயர் என்ன?"
+    },
+    {
+      "en": "Where are you going?",
+      "ta": "நீங்கள் எங்கே செல்கிறீர்கள்?"
+    },
+    {
+      "en": "How are you today?",
+      "ta": "இன்று நீங்கள் எப்படி இருக்கிறீர்கள்?"
+    },
+    {
+      "en": "I am fine, thank you.",
+      "ta": "நான் நலமாக இருக்கிறேன், நன்றி."
+    },
+    {
+      "en": "This is a beautiful picture.",
+      "ta": "இது ஓர் அழகான படம்."
+    },
+    {
+      "en": "The bus is coming.",
+      "ta": "பேருந்து வருகிறது."
+    },
+    {
+      "en": "We should plant more trees.",
+      "ta": "நாம் இன்னும் அதிக மரங்களை நட வேண்டும்."
+    },
+    {
+      "en": "Do not waste food.",
+      "ta": "உணவை வீணாக்காதே."
+    },
+    {
+      "en": "Always tell the truth.",
+      "ta": "எப்போதும் உண்மையைச் சொல்."
+    },
+    {
+      "en": "My friend is very helpful.",
+      "ta": "என் நண்பர் மிகவும் உதவிகரமானவர்."
+    },
+    {
+      "en": "I want to become a doctor.",
+      "ta": "நான் மருத்துவராக விரும்புகிறேன்."
+    },
+    {
+      "en": "She sings very well.",
+      "ta": "அவள் மிகவும் நன்றாகப் பாடுகிறாள்."
+    },
+    {
+      "en": "He plays football.",
+      "ta": "அவன் கால்பந்து விளையாடுகிறான்."
+    },
+    {
+      "en": "We are going to the market.",
+      "ta": "நாங்கள் சந்தைக்குச் செல்கிறோம்."
+    },
+    {
+      "en": "It is raining today.",
+      "ta": "இன்று மழை பெய்கிறது."
+    },
+    {
+      "en": "The weather is pleasant.",
+      "ta": "வானிலை இனிமையாக உள்ளது."
+    },
+    {
+      "en": "Please open the window.",
+      "ta": "தயவுசெய்து ஜன்னலைத் திறக்கவும்."
+    },
+    {
+      "en": "Close the door gently.",
+      "ta": "கதவை மெதுவாக மூடவும்."
+    },
+    {
+      "en": "I have finished my work.",
+      "ta": "நான் என் வேலையை முடித்துவிட்டேன்."
+    },
+    {
+      "en": "Can you help me?",
+      "ta": "நீங்கள் எனக்கு உதவ முடியுமா?"
+    },
+    {
+      "en": "I will try again.",
+      "ta": "நான் மீண்டும் முயற்சி செய்வேன்."
+    },
+    {
+      "en": "We learn from our mistakes.",
+      "ta": "நாம் நமது தவறுகளிலிருந்து கற்றுக்கொள்கிறோம்."
+    },
+    {
+      "en": "Reading improves our knowledge.",
+      "ta": "வாசிப்பது நமது அறிவை மேம்படுத்துகிறது."
+    },
+    {
+      "en": "Good habits make a good life.",
+      "ta": "நல்ல பழக்கங்கள் நல்ல வாழ்க்கையை உருவாக்கும்."
+    },
+    {
+      "en": "The earth is our home.",
+      "ta": "பூமி நமது வீடு."
+    },
+    {
+      "en": "Save water and electricity.",
+      "ta": "தண்ணீரையும் மின்சாரத்தையும் சேமியுங்கள்."
+    },
+    {
+      "en": "Do not be afraid to ask questions.",
+      "ta": "கேள்விகள் கேட்கப் பயப்படாதே."
+    },
+    {
+      "en": "I am proud of my school.",
+      "ta": "என் பள்ளியை நினைத்து நான் பெருமைப்படுகிறேன்."
+    },
+    {
+      "en": "Our country is beautiful.",
+      "ta": "நமது நாடு அழகானது."
+    },
+    {
+      "en": "Farmers grow food for us.",
+      "ta": "விவசாயிகள் நமக்காக உணவை விளைவிக்கிறார்கள்."
+    },
+    {
+      "en": "The little girl is smiling.",
+      "ta": "சிறுமி புன்னகைக்கிறாள்."
+    },
+    {
+      "en": "The baby is sleeping.",
+      "ta": "குழந்தை தூங்குகிறது."
+    },
+    {
+      "en": "My brother is younger than me.",
+      "ta": "என் சகோதரன் என்னைவிட வயதில் சிறியவன்."
+    },
+    {
+      "en": "My sister likes music.",
+      "ta": "என் சகோதரிக்கு இசை பிடிக்கும்."
+    },
+    {
+      "en": "I enjoy playing games.",
+      "ta": "விளையாடுவதை நான் விரும்புகிறேன்."
+    },
+    {
+      "en": "Please wait for a moment.",
+      "ta": "தயவுசெய்து ஒரு நிமிடம் காத்திருங்கள்."
+    },
+    {
+      "en": "The library is quiet.",
+      "ta": "நூலகம் அமைதியாக உள்ளது."
+    },
+    {
+      "en": "We must respect everyone.",
+      "ta": "நாம் அனைவரையும் மதிக்க வேண்டும்."
+    },
+    {
+      "en": "Kind words make people happy.",
+      "ta": "அன்பான வார்த்தைகள் மக்களை மகிழ்விக்கின்றன."
+    },
+    {
+      "en": "The train arrives at six.",
+      "ta": "ரயில் ஆறு மணிக்கு வருகிறது."
+    },
+    {
+      "en": "My village has a big pond.",
+      "ta": "என் கிராமத்தில் பெரிய குளம் உள்ளது."
+    },
+    {
+      "en": "I drink enough water.",
+      "ta": "நான் போதுமான தண்ணீர் குடிக்கிறேன்."
+    },
+    {
+      "en": "Wash your hands before eating.",
+      "ta": "சாப்பிடுவதற்கு முன் கைகளைக் கழுவுங்கள்."
+    },
+    {
+      "en": "Please write the date.",
+      "ta": "தயவுசெய்து தேதியை எழுதுங்கள்."
+    },
+    {
+      "en": "The answer is correct.",
+      "ta": "பதில் சரியானது."
+    },
+    {
+      "en": "This question is easy.",
+      "ta": "இந்தக் கேள்வி எளிதானது."
+    },
+    {
+      "en": "That lesson is difficult.",
+      "ta": "அந்தப் பாடம் கடினமானது."
+    },
+    {
+      "en": "I need more practice.",
+      "ta": "எனக்கு இன்னும் பயிற்சி தேவை."
+    },
+    {
+      "en": "Let us read together.",
+      "ta": "நாம் ஒன்றாகப் படிப்போம்."
+    },
+    {
+      "en": "The children are playing outside.",
+      "ta": "குழந்தைகள் வெளியே விளையாடுகிறார்கள்."
+    },
+    {
+      "en": "My grandfather tells stories.",
+      "ta": "என் தாத்தா கதைகள் சொல்கிறார்."
+    },
+    {
+      "en": "The dog is under the table.",
+      "ta": "நாய் மேசைக்குக் கீழே இருக்கிறது."
+    },
+    {
+      "en": "There are five apples.",
+      "ta": "அங்கே ஐந்து ஆப்பிள்கள் உள்ளன."
+    },
+    {
+      "en": "I bought a new pencil.",
+      "ta": "நான் ஒரு புதிய பென்சில் வாங்கினேன்."
+    },
+    {
+      "en": "Please give me a glass of milk.",
+      "ta": "தயவுசெய்து எனக்கு ஒரு குவளை பால் கொடுங்கள்."
+    },
+    {
+      "en": "The shop is near my house.",
+      "ta": "கடை என் வீட்டிற்கு அருகில் உள்ளது."
+    },
+    {
+      "en": "We reached school on time.",
+      "ta": "நாங்கள் சரியான நேரத்தில் பள்ளியை அடைந்தோம்."
+    },
+    {
+      "en": "I forgot my notebook.",
+      "ta": "என் குறிப்பேட்டை மறந்துவிட்டேன்."
+    },
+    {
+      "en": "Can I borrow your pen?",
+      "ta": "உங்கள் பேனாவைக் கடன் வாங்கலாமா?"
+    },
+    {
+      "en": "The answer is in the book.",
+      "ta": "பதில் புத்தகத்தில் உள்ளது."
+    },
+    {
+      "en": "Speak clearly and confidently.",
+      "ta": "தெளிவாகவும் நம்பிக்கையுடனும் பேசுங்கள்."
+    },
+    {
+      "en": "Small steps lead to success.",
+      "ta": "சிறிய முயற்சிகள் வெற்றிக்கு வழிவகுக்கும்."
+    },
+    {
+      "en": "Every day is a new chance.",
+      "ta": "ஒவ்வொரு நாளும் ஒரு புதிய வாய்ப்பு."
+    },
+    {
+      "en": "Dream big and work hard.",
+      "ta": "பெரிய கனவு காணுங்கள், கடினமாக உழையுங்கள்."
+    },
+    {
+      "en": "Education gives us confidence.",
+      "ta": "கல்வி நமக்கு நம்பிக்கையை அளிக்கிறது."
+    },
+    {
+      "en": "The future is in our hands.",
+      "ta": "எதிர்காலம் நம் கைகளில் உள்ளது."
+    },
+    {
+      "en": "Thank you for your help.",
+      "ta": "உங்கள் உதவிக்கு நன்றி."
+    },
+    {
+      "en": "Have a nice day.",
+      "ta": "உங்களுக்கு இனிய நாள் அமையட்டும்."
+    },
+    {
+      "en": "See you tomorrow.",
+      "ta": "நாளை சந்திப்போம்."
+    },
+    {
+      "en": "I am ready for the lesson.",
+      "ta": "நான் பாடத்திற்குத் தயாராக இருக்கிறேன்."
+    },
+    {
+      "en": "Please check my answer.",
+      "ta": "தயவுசெய்து என் பதிலைச் சரிபார்க்கவும்."
+    },
+    {
+      "en": "We should protect nature.",
+      "ta": "நாம் இயற்கையைப் பாதுகாக்க வேண்டும்."
+    },
+    {
+      "en": "A good friend tells the truth.",
+      "ta": "ஒரு நல்ல நண்பர் உண்மையைச் சொல்வார்."
+    },
+    {
+      "en": "Success comes through hard work.",
+      "ta": "கடின உழைப்பின் மூலம் வெற்றி கிடைக்கும்."
+    },
+    {
+      "en": "I will never stop learning.",
+      "ta": "நான் கற்றுக்கொள்வதை ஒருபோதும் நிறுத்தமாட்டேன்."
+    },
+    {
+      "en": "Let us make learning fun.",
+      "ta": "கற்றலை மகிழ்ச்சியானதாக மாற்றுவோம்."
+    }
+  ],
+  "stories": [
+    {
+      "title": "The Helpful Boy",
+      "en": "A boy saw an old man carrying a heavy bag. He went to him and offered help. The old man thanked the boy. The boy felt happy because he had done a good deed.",
+      "ta": "ஒரு சிறுவன் முதியவர் ஒருவர் கனமான பையைச் சுமந்து செல்வதைக் கண்டான். அவன் சென்று உதவி செய்தான். முதியவர் நன்றி கூறினார். நல்ல செயல் செய்ததால் சிறுவன் மகிழ்ந்தான்."
+    },
+    {
+      "title": "The Thirsty Crow",
+      "en": "A crow was very thirsty. It found a pot with a little water. The water was too low to reach. The crow dropped small stones into the pot. The water rose and the crow drank it.",
+      "ta": "ஒரு காகத்திற்குத் தாகமாக இருந்தது. சிறிதளவு தண்ணீர் உள்ள பானையைக் கண்டது. தண்ணீர் எட்டவில்லை. காகம் சிறு கற்களைப் போட்டது. தண்ணீர் மேலே வந்தது; காகம் குடித்தது."
+    },
+    {
+      "title": "The Honest Student",
+      "en": "A student found a purse near the school gate. There was money inside it. He gave the purse to his teacher. The teacher found its owner and returned it. Everyone praised the student for his honesty.",
+      "ta": "ஒரு மாணவன் பள்ளி வாசலில் பணப்பையை கண்டான். அதில் பணம் இருந்தது. அதை ஆசிரியரிடம் கொடுத்தான். ஆசிரியர் உரியவரைக் கண்டுபிடித்து திருப்பிக் கொடுத்தார். நேர்மைக்காக அனைவரும் மாணவனைப் பாராட்டினர்."
+    },
+    {
+      "title": "The Little Seed",
+      "en": "A little seed fell into the soil. Rain and sunlight helped it grow. It became a small plant and then a strong tree. Birds rested on its branches. The tree gave shade to everyone.",
+      "ta": "ஒரு சிறிய விதை மண்ணில் விழுந்தது. மழையும் சூரிய ஒளியும் அது வளர உதவின. அது செடியாகி பின்னர் பெரிய மரமானது. பறவைகள் அதன் கிளைகளில் ஓய்வெடுத்தன. மரம் அனைவருக்கும் நிழல் கொடுத்தது."
+    },
+    {
+      "title": "The Two Friends",
+      "en": "Two friends were walking through a forest. They promised to help each other. When they heard a strange sound, they stayed together and walked carefully. They reached the village safely. Friendship gave them courage.",
+      "ta": "இரு நண்பர்கள் காட்டின் வழியாக நடந்தனர். ஒருவருக்கொருவர் உதவுவதாக உறுதி செய்தனர். வித்தியாசமான சத்தம் கேட்டபோது ஒன்றாக இருந்து கவனமாக நடந்தனர். பாதுகாப்பாக கிராமத்தை அடைந்தனர். நட்பு அவர்களுக்கு தைரியம் தந்தது."
+    },
+    {
+      "title": "The Clean Village",
+      "en": "The children saw rubbish near the pond. They asked the village people to keep the place clean. Everyone joined the work. They planted trees and put waste in bins. The village became beautiful.",
+      "ta": "குளத்தின் அருகே குப்பைகள் இருப்பதை குழந்தைகள் கண்டனர். இடத்தைச் சுத்தமாக வைத்திருக்க கிராம மக்களிடம் கேட்டனர். அனைவரும் சேர்ந்து வேலை செய்தனர். மரங்களை நட்டு குப்பைகளைத் தொட்டியில் போட்டனர். கிராமம் அழகானது."
+    },
+    {
+      "title": "The Wise Farmer",
+      "en": "A farmer had a dry field. He saved rainwater in a small pond. He used the water carefully for his crops. Soon the plants became green. His careful planning saved the harvest.",
+      "ta": "ஒரு விவசாயியின் வயல் வறண்டு இருந்தது. அவர் மழைநீரைச் சிறிய குளத்தில் சேமித்தார். பயிர்களுக்கு நீரைச் சிக்கனமாகப் பயன்படுத்தினார். விரைவில் செடிகள் பசுமையானது. அவரது திட்டமிடல் விளைச்சலைக் காப்பாற்றியது."
+    },
+    {
+      "title": "A Bright Idea",
+      "en": "Meena wanted to read more books. The school library was open only in the afternoon. She asked the teacher to start a small reading corner in the classroom. The teacher agreed. Soon many children began to read.",
+      "ta": "மீனா அதிக புத்தகங்கள் படிக்க விரும்பினாள். பள்ளி நூலகம் பிற்பகலில் மட்டுமே திறந்திருக்கும். வகுப்பறையில் சிறிய வாசிப்பு மூலையை அமைக்க ஆசிரியரிடம் கேட்டாள். ஆசிரியர் ஒப்புக்கொண்டார். பல குழந்தைகள் படிக்கத் தொடங்கினர்."
+    },
+    {
+      "title": "The Lost Puppy",
+      "en": "A child found a little puppy near the road. It looked hungry and lost. The child asked nearby people for help. They found the puppy’s home and returned it to its family. The family was grateful.",
+      "ta": "ஒரு குழந்தை சாலையோரத்தில் சிறிய நாய்க்குட்டியைக் கண்டது. அது பசியுடனும் வழி தவறியும் இருந்தது. அருகிலிருந்தவர்களிடம் உதவி கேட்டது. அதன் வீட்டைக் கண்டுபிடித்து குடும்பத்திடம் ஒப்படைத்தனர். குடும்பத்தினர் நன்றி தெரிவித்தனர்."
+    },
+    {
+      "title": "The Power of Practice",
+      "en": "Arun was afraid to speak English. He learned five new words every day. He listened, repeated and used them in simple sentences. After many days, he spoke with confidence. Regular practice helped him improve.",
+      "ta": "அருணுக்கு ஆங்கிலம் பேசப் பயமாக இருந்தது. தினமும் ஐந்து புதிய சொற்களைக் கற்றான். கேட்டான், மீண்டும் சொன்னான், எளிய வாக்கியங்களில் பயன்படுத்தினான். பல நாட்களுக்குப் பிறகு நம்பிக்கையுடன் பேசினான். தொடர்ந்த பயிற்சி அவனை மேம்படுத்தியது."
+    }
+  ]
+};
+
+</script><script>
+const $=id=>document.getElementById(id);function speak(t,lang){if(!('speechSynthesis'in window)){alert('இந்த மொபைலில் குரல் வாசிப்பு வசதி இல்லை');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u)}function both(en,ta){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let a=new SpeechSynthesisUtterance(en);a.lang='en-IN';let b=new SpeechSynthesisUtterance(ta);b.lang='ta-IN';a.onend=()=>speechSynthesis.speak(b);speechSynthesis.speak(a)}
+$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b))});
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');$('alphabet').innerHTML=A.map(x=>`<button class="tile" onclick="speak('${x}','en-IN')"><h2>${x} ${x.toLowerCase()}</h2><span class="muted">தொட்டு ஒலியைக் கேளுங்கள்</span></button>`).join('');
+function enc(s){return encodeURIComponent(String(s||''))}function renderWords(q=''){let arr=(window.APP_DATA?.words||[]).filter(x=>(x.en+' '+x.ta).toLowerCase().includes(q.toLowerCase()));$('wordList').innerHTML=arr.map(x=>`<div class="item"><strong>${x.en}</strong><div class="ta">${x.ta}</div><div class="row"><button class="btn" onclick="speak(decodeURIComponent('${enc(x.en)}'),'en-IN')">English 🔊</button><button class="btn" onclick="speak(decodeURIComponent('${enc(x.ta)}'),'ta-IN')">தமிழ் 🔊</button><button class="btn primary" onclick="both(decodeURIComponent('${enc(x.en)}'),decodeURIComponent('${enc(x.ta)}'))">இரண்டும் ▶</button></div></div>`).join('')||'<p>தரவு ஏற்றப்படுகிறது…</p>'}
+function renderList(id,arr){$(id).innerHTML=(arr||[]).map((x,i)=>{let en=x.en||x.title||'',ta=x.ta||'';return `<div class="item"><strong>${x.en||x.title||('பகுதி '+(i+1))}</strong><div class="ta">${ta}</div><div class="row"><button class="btn" onclick="speak(decodeURIComponent('${enc(en)}'),'en-IN')">English 🔊</button><button class="btn" onclick="speak(decodeURIComponent('${enc(ta)}'),'ta-IN')">தமிழ் 🔊</button><button class="btn primary" onclick="both(decodeURIComponent('${enc(en)}'),decodeURIComponent('${enc(ta)}'))">இரண்டும் ▶</button></div></div>`}).join('')}
+$('wordSearch').addEventListener('input',e=>renderWords(e.target.value));
+function init(){let d=window.APP_DATA||{};renderWords();renderList('sentenceList',d.sentences);renderList('storyList',d.stories);nextQuiz()}
+let currentQuizWord='',currentQuizTamil='',currentQuizLocked=false;
+function nextQuiz(){
+ const all=(window.APP_DATA?.words||[]).filter(w=>String(w.en||'').trim()&&String(w.ta||'').trim());
+ if(all.length<4){$('quizQuestion').textContent='வினாக்கள் ஏற்றப்படுகின்றன…';$('quizChoices').innerHTML='';return;}
+ const item=all[Math.floor(Math.random()*all.length)];
+ currentQuizWord=String(item.en).trim(); currentQuizTamil=String(item.ta).trim(); currentQuizLocked=false;
+ $('quizQuestion').textContent=currentQuizWord+' என்பதன் தமிழ் பொருள் என்ன?';
+ $('quizResult').textContent='சரியான தமிழ் பொருளைத் தேர்ந்தெடுக்கவும்.';
+ $('quizReview').classList.add('hidden');$('quizReview').innerHTML='';
+ const unique=[...new Map(all.filter(w=>String(w.ta).trim()!==currentQuizTamil).map(w=>[String(w.ta).trim(),String(w.ta).trim()])).values()];
+ for(let i=unique.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[unique[i],unique[j]]=[unique[j],unique[i]];}
+ let opts=[currentQuizTamil,...unique.slice(0,3)];
+ for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+ $('quizChoices').innerHTML=opts.map((o,i)=>`<button type="button" class="tile quiz-option" data-index="${i}">${o}</button>`).join('');
+}
+$('quizChoices').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-index]'); if(!b||currentQuizLocked)return; currentQuizLocked=true;
+ const chosen=b.textContent.trim(); const correct=chosen===currentQuizTamil;
+ $('quizChoices').querySelectorAll('button').forEach(btn=>{
+  btn.disabled=true;
+  if(btn.textContent.trim()===currentQuizTamil)btn.classList.add('correct-answer');
+ });
+ if(!correct)b.classList.add('wrong-answer');
+ $('quizResult').textContent=correct?'✅ சரியான பதில்! அருமை!':'❌ நீங்கள் தேர்ந்தெடுத்த பதில் தவறு. கவலைப்பட வேண்டாம்; சரியான பதில் கீழே பச்சை நிறத்தில் காட்டப்பட்டுள்ளது.';
+ $('quizReview').classList.remove('hidden');
+ const q=document.createElement('div');q.className='quiz-feedback'+(correct?'':' wrong');
+ const h=document.createElement('h3');h.textContent=correct?'🎉 சரியாகப் பதிலளித்தீர்கள்!':'📘 இப்போது சரியான பதிலைக் கற்றுக்கொள்ளுங்கள்';q.appendChild(h);
+ const p1=document.createElement('p');p1.textContent='கேள்வி: '+currentQuizWord+' என்பதன் தமிழ் பொருள் என்ன?';q.appendChild(p1);
+ const p2=document.createElement('p');p2.textContent='நீங்கள் தேர்ந்தெடுத்தது: '+chosen;q.appendChild(p2);
+ const p3=document.createElement('p');p3.textContent='சரியான பதில்: '+currentQuizTamil;p3.style.fontWeight='800';p3.style.color='#08752d';q.appendChild(p3);
+ const row=document.createElement('div');row.className='row';
+ const ebtn=document.createElement('button');ebtn.className='btn';ebtn.textContent='கேள்வியைக் கேட்க 🔊';ebtn.onclick=()=>speak(currentQuizWord+' means what in Tamil?','en-IN');row.appendChild(ebtn);
+ const tbtn=document.createElement('button');tbtn.className='btn';tbtn.textContent='சரியான பதிலைக் கேட்க 🔊';tbtn.onclick=()=>speak(currentQuizTamil,'ta-IN');row.appendChild(tbtn);
+ const bothbtn=document.createElement('button');bothbtn.className='btn primary';bothbtn.textContent='கேள்வி + பதில் கேட்க ▶';bothbtn.onclick=()=>both(currentQuizWord,currentQuizTamil);row.appendChild(bothbtn);
+ q.appendChild(row);$('quizReview').replaceChildren(q);
+});
+function checkWriting(){let a=window.APP_DATA?.words||[];let x=a.find(x=>x.en===$('writePrompt').textContent);$('writeResult').textContent=$('writeAnswer').value.trim().toLowerCase()===$('writePrompt').textContent.toLowerCase()?'சரியான பதில்!':'மீண்டும் முயற்சி செய்யுங்கள்';}let qrStream;async function startQR(){try{if(!('BarcodeDetector'in window))throw Error('இந்த Chrome-ல் நேரடி QR scanner ஆதரவு இல்லை. QR இணைய முகவரியை கீழே உள்ள பெட்டியில் இடுங்கள்.');qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('video').srcObject=qrStream;await $('video').play();let det=new BarcodeDetector({formats:['qr_code']});let scan=async()=>{if(!$('video').srcObject)return;try{let codes=await det.detect($('video'));if(codes.length){$('qrUrl').value=codes[0].rawValue;openQR();return}}catch(e){}requestAnimationFrame(scan)};scan()}catch(e){$('qrStatus').textContent=e.message}}function openQR(){let u=$('qrUrl').value.trim();if(/^https?:\/\//i.test(u))location.href=u;else $('qrStatus').textContent='சரியான http அல்லது https இணைய முகவரியை இடுங்கள்.'}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));init();
+</script></body></html>
