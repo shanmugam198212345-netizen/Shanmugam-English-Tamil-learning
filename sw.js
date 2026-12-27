@@ -1,5 +1,4 @@
-const CACHE_NAME = 'shanmugam-learning-v1';
-
+const CACHE_NAME = 'shanmugam-learning-v2
 const BASE_URL = new URL('./', self.location).href;
 
 const FILES = [
