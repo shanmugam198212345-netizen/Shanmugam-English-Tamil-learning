@@ -1,0 +1,23 @@
+{
+  "name": "SHANMUGAM ENGLISH TO TAMIL LEARNING & SPEAKING",
+  "short_name": "SHANMUGAM",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#6558d3",
+  "description": "English to Tamil Learning and Speaking App",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
